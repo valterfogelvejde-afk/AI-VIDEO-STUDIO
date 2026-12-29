@@ -19,6 +19,7 @@ jobs:
           unzip -o AI_VIDEO_STUDIO_source.zip -d /tmp/ai-video
           test -d /tmp/ai-video/AI_VIDEO_STUDIO
           cp -a /tmp/ai-video/AI_VIDEO_STUDIO/. .
+          rm -f .github/workflows/build-android.yml
           rm AI_VIDEO_STUDIO_source.zip
 
       - name: Commit extracted files
