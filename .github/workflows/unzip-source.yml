@@ -1,0 +1,30 @@
+name: Unzip Source and Prepare Repo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract project into repository root
+        run: |
+          test -f AI_VIDEO_STUDIO_source.zip
+          mkdir -p /tmp/ai-video
+          unzip -o AI_VIDEO_STUDIO_source.zip -d /tmp/ai-video
+          test -d /tmp/ai-video/AI_VIDEO_STUDIO
+          cp -a /tmp/ai-video/AI_VIDEO_STUDIO/. .
+          rm AI_VIDEO_STUDIO_source.zip
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract Android app source" || echo "No changes"
+          git push
